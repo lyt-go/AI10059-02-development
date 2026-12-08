@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>首屏字节核算报告</title>
+    <link rel="stylesheet" href="./report.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <nav>
+          <a href="/desk/index.html">分类台</a>
+          <a href="/conversation_source">业务模块</a>
+        </nav>
+        <h1>首屏字节核算报告</h1>
+        <p>
+          跨文档导航的资源归属核对：每一次导航一份资源清单，区分旧文档发起、最终文档所需与坐席操作后加载；
+          报告总数可逐项对回同轮网络记录。
+        </p>
+      </header>
+      <output id="status" aria-live="polite"></output>
+
+      <section>
+        <h2>核对路径</h2>
+        <p class="note">
+          响应体大小是压缩前磁盘大小，只作对照，不算网络流量；合计与额度只认实际传输量。
+        </p>
+        <div class="controls">
+          <button id="start-round" class="secondary" type="button">开始新轮录制</button>
+          <span id="record-hint" class="note" hidden>
+            录制进行中：从<a href="/">首页</a>进入分类台走一遍，回本页后点“结束录制”。
+          </span>
+        </div>
+        <div class="table-wrap"><div id="rounds"></div></div>
+      </section>
+
+      <section id="detail-section" hidden>
+        <h2>轮次明细 · <span id="detail-name"></span></h2>
+        <div id="detail-summary"></div>
+        <div id="navigations"></div>
+        <h3>逐项核对</h3>
+        <div id="reconcile"></div>
+        <div class="controls">
+          <button id="export-round" class="secondary" type="button">导出本轮清单 CSV</button>
+          <button id="close-round" class="secondary" type="button" hidden>结束录制（关闭标签页）</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>取件入口 · 门店终端更新</h2>
+        <p class="note">
+          更新包各件的传输量直接读「冷启动」报告的同轮网络记录；终端已缓存的件不再计费。
+          当天剩余额度由服务端在领取时原子扣减，页面数字仅供参考。
+        </p>
+        <div id="quota"></div>
+        <div id="package"></div>
+        <div id="offline-cover" class="offline-cover" hidden>
+          终端离线中：领取与签收暂停。恢复后重新读取服务端记录，以实际收到的代码为准。
+        </div>
+        <div id="terminals" class="cards"></div>
+        <div class="controls">
+          <button id="toggle-offline" class="secondary" type="button">模拟终端掉线</button>
+          <button id="reset-demo" class="secondary" type="button">重置演示</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

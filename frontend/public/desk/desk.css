@@ -28,8 +28,10 @@ header {
   padding-bottom: 20px;
   margin-bottom: 24px;
 }
-header a {
+header nav {
   float: right;
+  display: flex;
+  gap: 14px;
 }
 h1 {
   font-size: clamp(26px, 5vw, 44px);
@@ -135,9 +137,8 @@ summary {
   cursor: pointer;
 }
 @media (max-width: 520px) {
-  header a {
+  header nav {
     float: none;
-    display: block;
     margin-bottom: 12px;
   }
   section {
